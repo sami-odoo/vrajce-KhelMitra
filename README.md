@@ -1,4 +1,4 @@
-# KhelMitra — Local Sports Booking & Matchmaking Platform
+## 🏏 KhelMitra — Local Sports Booking & Matchmaking Platform
 
 **KhelMitra** is a premium, scalable sports booking and community match platform designed for three user roles:
 - **Players** — Book courts, create/join matches, manage bookings.
@@ -9,70 +9,119 @@ The system integrates **real-time court availability**, **dynamic pricing**, and
 
 ---
 
+## 📌 Problem Statement
+Booking a sports court or finding players for a match is often chaotic:
+- Outdated or manual booking systems.
+- No easy way to connect with local players.
+- Owners struggle with slot management and avoiding double bookings.
+- Lack of verification leads to fake or unreliable court listings.
+
+---
+
+## 💡 Our Solution
+KhelMitra solves this by creating an **all-in-one platform** for:
+1. Players to easily **find or create matches** and book verified courts.
+2. Owners to **professionally manage courts, pricing, and bookings**.
+3. Admins to **maintain trust** via verification and moderation.
+
+---
+
 ## 🚀 Features
 
 ### **1. Player**
-- **Registration & Login** with role selection.
-- **Create Matches** for supported sports (Badminton, Cricket, Table Tennis, Pickleball).
-- **Join Matches** created by others (with creator approval flow).
-- **Book Courts** from admin-approved locations.
-- **Real-time Availability** with location/map-based search.
-- **Chatbot Booking Management** for booking, rescheduling, and cancellation.
-- **Profile Page**:
-  - Active bookings (with reschedule/cancel).
-  - Past bookings (with review option).
-  - Cancelled bookings history.
+- Role-based signup & login.
+- Search & book courts with **real-time availability**.
+- Create matches:
+  - Choose sport (Badminton, Cricket, TT, Pickleball)
+  - Set required players
+  - Location from approved courts
+  - Price per head
+- Join matches (with creator approval flow).
+- Chatbot booking management:
+  - Book
+  - Reschedule
+  - Cancel
+- Profile management with booking history & reviews.
 
 ---
 
 ### **2. Court Owner**
-- **Onboarding & Verification**:
-  - Provide GST number, business proof, court details, dynamic pricing, court photos.
-  - Access locked until admin approves.
-- **Dashboard**:
-  - Metrics (total bookings, earnings, active matches).
-  - Charts (bookings over time, sport popularity, peak hours).
-- **Slot Management**:
-  - Add/remove/mark unavailable slots.
-  - Prevent double booking.
-- **Court Management**:
-  - Update details, sports offered, photos, and pricing.
+- Onboarding with:
+  - GST number
+  - Business proof
+  - Court details
+  - Dynamic pricing
+  - Court photos
+- Verification required before dashboard access.
+- Dashboard with:
+  - Total bookings
+  - Earnings
+  - Active matches
+- Slot management:
+  - Add/remove slots
+  - Mark slots unavailable
+  - Prevent double bookings
+- Analytics:
+  - Bookings over time
+  - Sport demand
+  - Peak hour usage
 
 ---
 
 ### **3. Admin**
-- **Dashboard**:
-  - Total players, owners, and matches.
-  - Pending owner verifications.
-- **GST Verification** for court owners via government portal.
-- **Complaint & Review Moderation**.
-- **Ban/Unban** players or owners.
-- **Court Approval** for location listing.
+- Dashboard showing:
+  - Total players, owners, and matches
+  - Pending owner verifications
+- GST verification via government portal/API.
+- Court approval for listing.
+- Complaint & review moderation.
+- Ban/unban players and owners.
 
 ---
 
-## 💡 Technology Stack
+## 🎯 Why It’s Different
+- **Verified courts only** — no scams or fake listings.
+- **Dynamic pricing** — peak and off-peak rates.
+- **Sports matchmaking** — connect players for games.
+- **Chatbot booking** — fast bookings via Amazon Lex.
+- **Detailed analytics** for owners & admins.
+
+---
+
+## 📖 Example User Flow
+1. **Vraj** wants to play badminton this Sunday.
+2. Searches for courts → finds one with ₹200/hour off-peak.
+3. Creates a match for 4 players at 9 AM, sets ₹75/head.
+4. **Farhaan** sees the match & requests to join.
+5. Vraj approves → court auto-blocked for that time.
+6. Everyone plays — happy ending. 🎉
+
+---
+
+## 🛠️ Tech Stack
 
 ### **Frontend**
 - React / Next.js
-- TailwindCSS for styling
-- Framer Motion for animations
-- Map integration (Google Maps API / Mapbox)
-- Charting (Recharts)
+- TailwindCSS
+- Framer Motion (animations)
+- Google Maps API / Mapbox
+- Recharts (analytics)
 
 ### **Backend**
-- Node.js (Express.js) or NestJS
-- MongoDB / PostgreSQL (depending on choice)
-- AWS Lambda for Amazon Lex integration
-- AWS S3 for file & image storage
+- Node.js (Express.js) / NestJS
+- MongoDB / PostgreSQL
+- AWS Lambda (Amazon Lex integration)
+- AWS S3 (image storage)
 
 ### **Chatbot**
-- **Amazon Lex** with AWS Lambda:
-  - Intents for booking, rescheduling, and cancellation.
-  - Slots for date, time, sport, court location.
-  - Lambda for validation and backend API calls.
+- Amazon Lex + AWS Lambda
+- Intents: booking, rescheduling, cancellation
+- Slots: date, time, sport, location
+- Lambda for validation & backend API calls
 
 ---
+
+
 
 ## 📂 Project Structure
 ```plaintext
@@ -96,10 +145,12 @@ QuickCourt/
 │   └── lambda/          # AWS Lambda functions
 │
 └── README.md
+```
+
 
 | Name             | Role / Responsibility                      | Email                                                             |
 | ---------------- | ------------------------------------------ | ----------------------------------------------------------------- |
-| Vraj Parmar      | Full Stack Developer — Frontend & Backend  | [vrajparmar.087.ce@gmail.com](mailto:vrajparmar.087.ce@gmail.com) |
-| FarhaanAli Vohra | Full Stack Developer — Auth & Integrations | [farhaanAli.work@gmail.com](mailto:farhaanAli.work@gmail.com)     |
-| Dev Parikh       | Full Stack Developer — DevOps & Backend    | [devparikh200479@gmail.com](mailto:devparikh200479@gmail.com)     |
+| Vraj Parmar      | Full Stack Developer  | [vrajparmar.087.ce@gmail.com](mailto:vrajparmar.087.ce@gmail.com) |
+| FarhaanAli Vohra | Full Stack Developer  | [farhaanAli.work@gmail.com](mailto:farhaanAli.work@gmail.com)     |
+| Dev Parikh       | Full Stack Developer  | [devparikh200479@gmail.com](mailto:devparikh200479@gmail.com)     |
 
