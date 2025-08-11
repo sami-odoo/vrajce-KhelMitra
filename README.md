@@ -96,3 +96,10 @@ QuickCourt/
 │   └── lambda/          # AWS Lambda functions
 │
 └── README.md
+
+| Name             | Role / Responsibility                      | Email                                                             |
+| ---------------- | ------------------------------------------ | ----------------------------------------------------------------- |
+| Vraj Parmar      | Full Stack Developer — Frontend & Backend  | [vrajparmar.087.ce@gmail.com](mailto:vrajparmar.087.ce@gmail.com) |
+| FarhaanAli Vohra | Full Stack Developer — Auth & Integrations | [farhaanAli.work@gmail.com](mailto:farhaanAli.work@gmail.com)     |
+| Dev Parikh       | Full Stack Developer — DevOps & Backend    | [devparikh200479@gmail.com](mailto:devparikh200479@gmail.com)     |
+
