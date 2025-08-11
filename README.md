@@ -1,6 +1,6 @@
-# QuickCourt — Local Sports Booking & Matchmaking Platform
+# KhelMitra — Local Sports Booking & Matchmaking Platform
 
-**QuickCourt** is a premium, scalable sports booking and community match platform designed for three user roles:
+**KhelMitra** is a premium, scalable sports booking and community match platform designed for three user roles:
 - **Players** — Book courts, create/join matches, manage bookings.
 - **Court Owners** — Manage facilities, slots, pricing, and bookings.
 - **Admin** — Verify owners, approve courts, manage complaints, and oversee platform activity.
