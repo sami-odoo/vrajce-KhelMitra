@@ -4,7 +4,6 @@ import {
   Trophy,
   User,
   Building,
-  Shield,
   Eye,
   EyeOff,
   AlertCircle,
@@ -34,12 +33,6 @@ export default function Login() {
       icon: Building,
       description: "Manage your sports facilities",
     },
-    {
-      id: "admin",
-      label: "Administrator",
-      icon: Shield,
-      description: "Platform administration",
-    },
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -47,24 +40,51 @@ export default function Login() {
     setIsLoading(true);
     setError("");
 
-    // Simulate API call
-    setTimeout(() => {
-      if (formData.email === "wrong@email.com") {
-        setError("Invalid email or password");
-        setShake(true);
-        setTimeout(() => setShake(false), 500);
-      } else {
-        // Successful login - redirect based on role
+    try {
+      // Real API call to your PostgreSQL backend
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json' 
+        },
+        body: JSON.stringify({ 
+          email: formData.email, 
+          password: formData.password,
+          role: formData.role
+        })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        // Store user data in localStorage
+        localStorage.setItem('user', JSON.stringify(data.user));
+        localStorage.setItem('sessionToken', data.session_token);
+        
+        // Redirect based on user role from database
         const redirectMap = {
+          admin: "/admin-dashboard",
           player: "/",
           owner: "/owner-dashboard",
-          admin: "/admin-dashboard",
         };
-        window.location.href =
-          redirectMap[formData.role as keyof typeof redirectMap];
+        
+        const redirectUrl = redirectMap[data.user.role as keyof typeof redirectMap] || "/";
+        window.location.href = redirectUrl;
+        
+      } else {
+        // Handle login failure
+        setError(data.message || "Login failed. Please try again.");
+        setShake(true);
+        setTimeout(() => setShake(false), 500);
       }
+    } catch (error) {
+      console.error('Login error:', error);
+      setError("Network error. Please check your connection and try again.");
+      setShake(true);
+      setTimeout(() => setShake(false), 500);
+    } finally {
       setIsLoading(false);
-    }, 1500);
+    }
   };
 
   const handleChange = (
@@ -271,8 +291,11 @@ export default function Login() {
         {/* Demo Credentials */}
         <div className="mt-6 bg-white/60 backdrop-blur-sm rounded-xl p-4 text-center text-sm text-gray-600">
           <p className="font-medium mb-2">Demo Credentials:</p>
-          <p>Use any email (try wrong@email.com for error demo)</p>
-          <p>Password: any password</p>
+          <div className="space-y-1">
+            <p><strong>Admin:</strong> khelmitra@odoo.com / 123456</p>
+            <p><strong>Player:</strong> vraj.parmar@example.com / 123456</p>
+            <p><strong>Owner:</strong> raj@sportshub.com / 123456</p>
+          </div>
         </div>
       </div>
     </div>

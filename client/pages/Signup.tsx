@@ -75,18 +75,6 @@ export default function Signup() {
         "Revenue tracking",
       ],
     },
-    {
-      id: "admin",
-      label: "Administrator",
-      icon: Shield,
-      description: "Platform administration",
-      features: [
-        "User management",
-        "Court approval",
-        "System analytics",
-        "Support tools",
-      ],
-    },
   ];
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -130,7 +118,6 @@ export default function Signup() {
       const redirectMap = {
         player: "/",
         owner: "/owner-onboarding",
-        admin: "/admin-dashboard",
       };
       window.location.href =
         redirectMap[formData.role as keyof typeof redirectMap];
