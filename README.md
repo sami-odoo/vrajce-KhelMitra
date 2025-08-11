@@ -108,8 +108,8 @@ KhelMitra solves this by creating an **all-in-one platform** for:
 - Recharts (analytics)
 
 ### **Backend**
-- Node.js (Express.js) / NestJS
-- MongoDB / PostgreSQL
+- Node.js (Express.js)
+- PostgreSQL
 - AWS Lambda (Amazon Lex integration)
 - AWS S3 (image storage)
 
